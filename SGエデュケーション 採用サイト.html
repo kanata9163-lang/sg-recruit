@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>SGエデュケーション — 採用サイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css?v=19"/>
+
+<!-- ファビコン -->
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico"/>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png"/>
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"/>
+<meta name="theme-color" content="#0d4a25"/>
+
+<!-- reCAPTCHA v2 (本番デプロイ時にコメント解除し、EntryForm.jsx の RECAPTCHA_SITE_KEY も差し替え) -->
+<!-- <script src="https://www.google.com/recaptcha/api.js" async defer></script> -->
+
+<!-- 採用LP用 SEO/OG -->
+<meta name="description" content="SG正学館 採用サイト — 千葉県市川・船橋・柏エリアで12校舎を展開する個別指導塾。教室運営・講師・採用広報の正社員/アルバイトを募集中。"/>
+<meta property="og:title" content="SG正学館 採用サイト"/>
+<meta property="og:description" content="生徒からの「ありがとう」が、私たちのやりがい。SG正学館で未来を育てる仕事をはじめませんか。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="assets/sg_logo_brand.png"/>
+
+</head>
+<body data-title-style="mark-highlight" data-hero-layout="right-image">
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="components/Icons.jsx"></script>
+<script type="text/babel" src="components/Header.jsx"></script>
+<script type="text/babel" src="components/Hero.jsx"></script>
+<script type="text/babel" src="components/People.jsx"></script>
+<script type="text/babel" src="components/Work.jsx"></script>
+<script type="text/babel" src="components/Interview.jsx"></script>
+<script type="text/babel" src="components/Recruit.jsx"></script>
+<script type="text/babel" src="components/Faq.jsx"></script>
+<script type="text/babel" src="components/Stories.jsx"></script>
+<script type="text/babel" src="components/EntryForm.jsx"></script>
+<script type="text/babel" src="components/FooterBlocks.jsx"></script>
+<script type="text/babel" src="components/Tweaks.jsx"></script>
+
+<script type="text/babel">
+const App = () => (
+  <>
+    <Header/>
+    <Hero/>
+    <Mission/>
+    <Work/>
+    <Interview/>
+    <Recruit/>
+    <Stories/>
+    <Flow/>
+    <Schools/>
+    <Faq/>
+    <EntryForm/>
+    <Contact/>
+    <Footer/>
+    <Tweaks/>
+  </>
+);
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+
+<script>
+// Floating CTA: appear after scrolling past hero
+(function(){
+  let scrolled = false;
+  function onScroll(){
+    const trigger = window.innerHeight * 0.6;
+    const should = window.scrollY > trigger;
+    if (should !== scrolled) {
+      document.body.classList.toggle('scrolled', should);
+      scrolled = should;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+// Hero animation trigger: add body.loaded shortly after page render
+(function(){
+  function triggerHeroAnim() {
+    requestAnimationFrame(() => {
+      document.body.classList.add('loaded');
+    });
+  }
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setTimeout(triggerHeroAnim, 100);
+  } else {
+    window.addEventListener('DOMContentLoaded', () => setTimeout(triggerHeroAnim, 100));
+  }
+})();
+</script>
+
+</body>
+</html>

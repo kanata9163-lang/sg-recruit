@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+
+# Internal/private working files (not for public repo)
+_research/
+uploads/
+assets_v2/
+screenshots/
+
+# Raw / pre-WebP images (only the optimized WebP versions are pushed)
+assets/*_raw.png
+assets/hero_diagonal.png
+assets/hero_bg_generated.png
+assets/hero_bg_simple.png
+assets/hero_v3.png
+assets/sg_shodo.png
+assets/sg_shodo_h.png
+assets/sg_shodo_raw.png
+assets/sg_shodo_h_raw.png
+assets/ヒーロー背景.png
+assets/関連記事/
+assets/articles/*_v2.png
+assets/articles/*.png
+
+# Large heavy originals (WebP versions are pushed instead)
+assets/classroom-booths.jpg
+assets/recruit-meeting.jpg
+assets/teacher-explaining.jpg
+assets/recruit-cta.png
+assets/portrait-interview-m1.png
+assets/portrait-interview-m2.png
+assets/portrait-interview-f1.png
+assets/portrait-teacher-m1.png
+assets/portrait-teacher-f1.png
+assets/portrait-hero.png
+assets/group-four.png
+assets/  kousi.jpeg
+assets/sg_shodo_raw.png
+
+# Environment / secrets
+.env
+.env.*
+*.key
+
+# Editor
+.vscode/
+.idea/
